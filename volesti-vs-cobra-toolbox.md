@@ -111,7 +111,7 @@ Notice that the histogram implies the correct distribution even the walk length 
 | 8/35/35  |  9.410 |  0.036 |  4.5809 |  
 | 9/40/40  | 10.180  |  0.040 |  5.0799 |  
   
-The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in lees run-time than CDHR. Furthermore, these next steps/implementations for `volesti` are required to have a better tool than cobra for studying metabolic networks with flux sampling:  
+The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in lees run-time than CDHR. Furthermore, these next steps/implementations are required for `volesti` to be a better tool than cobra for studying metabolic networks with flux sampling:  
 - Implement the rounding algorithms in [here]() and [here]().  
 - Provide a new implementation of Billiard walk that improves its run-time asymptotically in the dimension.  
 - Implement an interface to illustrate sampling outcomes.
