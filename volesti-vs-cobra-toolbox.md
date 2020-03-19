@@ -29,5 +29,70 @@ for numSteps = [1 5:5:40]
 end
 ```  
 We get the following plots  
-![cdhr_figs](https://user-images.githubusercontent.com/29889291/77107400-4e6a1580-6a29-11ea-88df-9addc60dfac9.png)
 
+![e_coli_plots](https://user-images.githubusercontent.com/29889291/77107848-f384ee00-6a29-11ea-94b0-799fe00ef53e.png)
+
+`volesti` does not support low dimensional sampling neither the rounding method implemented in `cobra`. 
+The following Matlab script saves in a cell the matrices we need to construct the polytope in `R` and then map the sampled points to the low dimensional polytope in up dimension.  
+```
+  poly=cell(4,1);
+  poly{1} = roundedPolytope.A;
+  poly{2} = roundedPolytope.b;
+  poly{5} = roundedPolytope.N;
+  poly{6} = roundedPolytope.p_shift;
+  save('roundedPolytope.mat','poly')
+end
+```  
+Now we use `R` package [R.matlab](https://CRAN.R-project.org/package=R.matlab) to load the matrices in `R` and to construct the polytope.
+```{r}
+library(volesti)
+library(R.matlab)
+modelmat = readMat('roundedPolytope.mat')
+roundedPoly = modelmat$poly
+
+A = roundedPoly[1]
+A = A[[1]]
+A = A[[1]]
+
+b = roundedPoly[2]
+b = b[[1]]
+b = b[[1]]
+           
+G = roundedPoly[5]
+G = G[[1]]
+G = G[[1]]
+            
+shift = roundedPoly[6]
+shift = shift[[1]]
+shift = shift[[1]]
+             
+P = Hpolytope$new(A=A, b=b)
+```
+
+Now we sample with both Coordinate Hit and Run, which is the same with CHRR as we sample in the rounded polytope, and Billiard walk.  
+```{r}
+N=2000
+
+sampling_time_biw = c()
+for (walk_length in c(1, seq(from=5,to=40,by=5))) {
+
+tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "CDHR", "walk_length"=walk_length))
+points = G%*%points + matrix(rep(shift,N),ncol=N) })
+sampling_time_biw = c(sampling_time, as.numeric(tim)[3])
+}
+
+sampling_time_cdhr = c()
+for (walk_length in 1:9) {
+tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "BiW", "walk_length"=1))
+points = G%*%points + matrix(rep(shift,N),ncol=N) })
+sampling_time_cdhr = c(sampling_time, as.numeric(tim)[3])
+}
+```
+
+For Coordinate Hit and Run we get the following histograms, which behave almost the same with those of cobra.  
+![cdhr_figs](https://user-images.githubusercontent.com/29889291/77107400-4e6a1580-6a29-11ea-88df-9addc60dfac9.png)  
+
+For Billiard walk we get the following histograms.  
+![biw_figs](https://user-images.githubusercontent.com/29889291/77107589-99842880-6a29-11ea-95f8-5416c1b677b6.png)
+
+Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than Coordinate Hit and Run (and CDRR). Furthermore, the run-times are given in the following Table
