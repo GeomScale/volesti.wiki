@@ -100,7 +100,7 @@ For Billiard walk we get the following histograms.
 Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CDRR). However, The cost per step of Billiard walk results to bigger run-time than CDHR. The run-times in seconds are given in the following Table. 
 
 | Walk length  || Billiard time | CDHR time | CDRR time |  
-|---|---|---|---|  
+| --- | --- | --- | --- |  
 | 1/1/1  |  1.160 | 0.007  | 3.5299  |  
 | 2/5/5  | 2.256 | 0.011  | 3.5976  |  
 | 3/10/10  | 3.505  | 0.015  | 3.7210  |  
