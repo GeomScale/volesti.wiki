@@ -73,21 +73,21 @@ Now we sample with both Coordinate Hit and Run (CDHR), which is the same with CH
 ```{r}
 N=2000
 
-sampling_time_biw = c()
+sampling_time_cdhr = c()
 for (walk_length in c(1, seq(from=5,to=40,by=5))) {
   tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "CDHR", 
            "walk_length"=walk_length))
   points = G%*%points + matrix(rep(shift,N),ncol=N) })
-  sampling_time_biw = c(sampling_time_biw, as.numeric(tim)[3])
+  sampling_time_cdhr = c(sampling_time_cdhr, as.numeric(tim)[3])
 }
 
-sampling_time_cdhr  = c()
-for (walk_length in c(1, seq(from=5,to=40,by=5))) {
+sampling_time_biw  = c()
+for (walk_length in 1:9) {
      
-  tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "CDHR", 
+  tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "BiW", 
           "walk_length"=walk_length))
   points = G%*%points + matrix(rep(shift,N),ncol=N) })
-  sampling_time_cdhr  = c(sampling_time_cdhr, as.numeric(tim)[3])
+  sampling_time_biw  = c(sampling_time_biw, as.numeric(tim)[3])
 }
 ```
 
@@ -97,9 +97,9 @@ For CDHR we get the following histograms, which behave almost the same with thos
 For Billiard walk we get the following histograms.  
 ![biw_figs](https://user-images.githubusercontent.com/29889291/77107589-99842880-6a29-11ea-95f8-5416c1b677b6.png)
 
-Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CDRR). However, The cost per step of Billiard walk results to bigger run-time than CDHR. The run-times in seconds are given in the following Table. 
+Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CHRR). However, The cost per step of Billiard walk results to bigger run-time than CDHR. The run-times in seconds are given in the following Table. 
 
-| Walk length  | Billiard time | CDHR time | CDRR time |  
+| Walk length  | Billiard time | CDHR time | CHRR time |  
 | --- | --- | --- | --- |  
 | 1/1/1  |  1.160 | 0.007  | 3.5299  |  
 | 2/5/5  | 2.256 | 0.011  | 3.5976  |  
@@ -111,7 +111,7 @@ Notice that the histogram implies the correct distribution even the walk length 
 | 8/35/35  |  9.410 |  0.036 |  4.5809 |  
 | 9/40/40  | 10.180  |  0.040 |  5.0799 |  
   
-The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in lees run-time than CDHR. Furthermore, these next steps/implementations are required for `volesti` to be a better tool than cobra for studying metabolic networks with flux sampling:  
-- Implement the rounding algorithms in [here]() and [here]().  
+The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in less run-time than CDHR. Hence, these next steps/implementations are required for `volesti` to be a better tool than cobra for studying metabolic networks with flux sampling:  
+- Implement the rounding algorithms in [here](https://www.semanticscholar.org/paper/A-practical-volume-algorithm-Cousins-Vempala/4944da92525ef34ba6cdd69a0e1c79f7f2555e29) and [here](https://academic.oup.com/bioinformatics/article/33/11/1741/2964731).  
 - Provide a new implementation of Billiard walk that improves its run-time asymptotically in the dimension.  
 - Implement an interface to illustrate sampling outcomes.
