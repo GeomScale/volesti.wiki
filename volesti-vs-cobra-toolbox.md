@@ -30,7 +30,7 @@ end
 ```  
 We get the following plots  
 
-![e_coli_plots](https://user-images.githubusercontent.com/29889291/77107848-f384ee00-6a29-11ea-94b0-799fe00ef53e.png)
+![e_coli_plots2](https://user-images.githubusercontent.com/29889291/77115353-d571ba80-6a36-11ea-92d8-39dec5861738.jpg)
 
 `volesti` does not support low dimensional sampling neither the rounding method implemented in `cobra`. 
 The following Matlab script saves in a cell the matrices we need to construct the polytope in `R` and then map the sampled points to the low dimensional polytope in up dimension.  
