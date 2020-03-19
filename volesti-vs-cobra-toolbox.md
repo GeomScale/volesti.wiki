@@ -69,30 +69,49 @@ shift = shift[[1]]
 P = Hpolytope$new(A=A, b=b)
 ```
 
-Now we sample with both Coordinate Hit and Run, which is the same with CHRR as we sample in the rounded polytope, and Billiard walk.  
+Now we sample with both Coordinate Hit and Run (CDHR), which is the same with CHRR as we sample in the rounded polytope, and Billiard walk.  
 ```{r}
 N=2000
 
 sampling_time_biw = c()
 for (walk_length in c(1, seq(from=5,to=40,by=5))) {
-
-tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "CDHR", "walk_length"=walk_length))
-points = G%*%points + matrix(rep(shift,N),ncol=N) })
-sampling_time_biw = c(sampling_time, as.numeric(tim)[3])
+  tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "CDHR", 
+           "walk_length"=walk_length))
+  points = G%*%points + matrix(rep(shift,N),ncol=N) })
+  sampling_time_biw = c(sampling_time_biw, as.numeric(tim)[3])
 }
 
-sampling_time_cdhr = c()
-for (walk_length in 1:9) {
-tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "BiW", "walk_length"=1))
-points = G%*%points + matrix(rep(shift,N),ncol=N) })
-sampling_time_cdhr = c(sampling_time, as.numeric(tim)[3])
+sampling_time_cdhr  = c()
+for (walk_length in c(1, seq(from=5,to=40,by=5))) {
+     
+  tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "CDHR", 
+          "walk_length"=walk_length))
+  points = G%*%points + matrix(rep(shift,N),ncol=N) })
+  sampling_time_cdhr  = c(sampling_time_cdhr, as.numeric(tim)[3])
 }
 ```
 
-For Coordinate Hit and Run we get the following histograms, which behave almost the same with those of cobra.  
+For CDHR we get the following histograms, which behave almost the same with those of cobra.  
 ![cdhr_figs](https://user-images.githubusercontent.com/29889291/77107400-4e6a1580-6a29-11ea-88df-9addc60dfac9.png)  
 
 For Billiard walk we get the following histograms.  
 ![biw_figs](https://user-images.githubusercontent.com/29889291/77107589-99842880-6a29-11ea-95f8-5416c1b677b6.png)
 
-Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than Coordinate Hit and Run (and CDRR). Furthermore, the run-times are given in the following Table
+Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CDRR). However, The cost per step of Billiard walk results to bigger run-time than CDHR. The run-times in seconds are given in the following Table. 
+
+| Walk length  || Billiard time | CDHR time | CDRR time |
+|---||---|---|---|
+| 1/1/1  ||  1.160 | 0.007  | 3.5299  |
+| 2/5/5  || 2.256 | 0.011  | 3.5976  |
+| 3/10/10  || 3.505  | 0.015  | 3.7210  |
+| 4/15/15  ||  5.087 |  0.019 |  3.8905 |
+| 5/20/20  ||  6.352 | 0.023  |  4.0119 |
+| 6/25/25  || 6.723  | 0.028  | 4.0606  |
+| 7/30/30  || 8.689  | 0.032  | 4.2878  |
+| 8/35/35  ||  9.410 |  0.036 |  4.5809 |
+| 9/40/40  || 10.180  |  0.040 |  5.0799 |
+
+The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in lees run-time than CDHR. Furthermore, these next steps/implementations for `volesti` are required to have a better tool than cobra for studying metabolic networks with flux sampling:  
+- Implement the rounding algorithms in [here]() and [here]().  
+- Provide a new implementation of Billiard walk that improves its run-time asymptotically in the dimension.  
+- Implement an interface to illustrate sampling outcomes.
