@@ -1,4 +1,9 @@
 In this thread we use`volesti` to sample feasible flux solutions in a metabolic network and we compare its efficiency with Matlab toolbox [cobra](https://github.com/opencobra/cobratoolbox). Given the stoichiometric matrix of a metabolic network the set of feasible flux distributions (steady states) is defined by a convex polytope. Sampling uniformly distributed steady states is a [powerful tool](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6718391/) to study metabolism under changing conditions. In particular, one could estimate the probability density mass of the marginal distribution of a specific reductase flux.  
+
+We present this topic to state that `volesti` can be a better tool than cobra for studying metabolic networks if the three following steps would be implementated.  
+- Implement the rounding algorithms in [here](https://www.semanticscholar.org/paper/A-practical-volume-algorithm-Cousins-Vempala/4944da92525ef34ba6cdd69a0e1c79f7f2555e29) and [here](https://academic.oup.com/bioinformatics/article/33/11/1741/2964731).  
+- Provide a new implementation of Billiard walk that improves its run-time asymptotically in the dimension.  
+- Implement an interface to illustrate sampling outcomes.
  
 We uniformly sample steady states from the metabolic network of Escherichia coli given [here](http://bigg.ucsd.edu/models) to illustrate the marginal distribution of ATP synthase reductase flux.  
 
@@ -111,7 +116,4 @@ Notice that the histogram implies the correct distribution even the walk length 
 | 8/35/35  |  9.410 |  0.036 |  4.5809 |  
 | 9/40/40  | 10.180  |  0.040 |  5.0799 |  
   
-The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in less run-time than CDHR. Hence, these next steps/implementations are required for `volesti` to be a better tool than cobra for studying metabolic networks with flux sampling:  
-- Implement the rounding algorithms in [here](https://www.semanticscholar.org/paper/A-practical-volume-algorithm-Cousins-Vempala/4944da92525ef34ba6cdd69a0e1c79f7f2555e29) and [here](https://academic.oup.com/bioinformatics/article/33/11/1741/2964731).  
-- Provide a new implementation of Billiard walk that improves its run-time asymptotically in the dimension.  
-- Implement an interface to illustrate sampling outcomes.
+The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in less run-time than CDHR. 
