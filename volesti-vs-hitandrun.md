@@ -19,9 +19,10 @@ for (d in seq(from=10,to=100,by=10)) {
   times_hnr = c(times_hnr, as.numeric(tim)[3])
 }
 ```
-The following Table reports the run-times. 
+The following Table reports the run-times.  
+
 | dimension  | volesti time | hitandrun time |  
-| --- | --- | --- | --- |  
+| --- | --- | --- |  
 | 10  |   |   |  
 | 20  |  |   |  
 | 30  |   |   |  
