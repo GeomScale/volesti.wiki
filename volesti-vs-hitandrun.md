@@ -34,6 +34,6 @@ The following Table reports the run-times.
 | 90  | 0.132  | 33.651  |  
 | 100  | 0.156  | 50.482  |  
 
-The following figure illustrates the asymptotic difference in run-time between `volesti` and `hitandrun`.  
+The following figure illustrates the asymptotic in the dimension difference in run-time between `volesti` and `hitandrun`.  
 
 ![ratio_times](https://user-images.githubusercontent.com/29889291/77155777-b9a5fd00-6aa6-11ea-90d9-8e4602ffe5c8.png)
