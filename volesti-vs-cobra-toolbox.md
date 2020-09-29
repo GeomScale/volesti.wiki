@@ -104,8 +104,8 @@ For Billiard walk we get the following histograms.
 
 Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CHRR).
 
-|              |      volesti               | COBRA    |  
-| Walk length  | Billiard time | CDHR time | CHRR time |  
+|              |      volesti  | volesti             | COBRA    |  
+| Walk length  | Billiard walk time | CDHR time | CHRR time |  
 | --- | --- | --- | --- |  
 | 1/1/1  |  0.099 | 0.007  | 3.5299  |  
 | 2/5/5  | 0.179 | 0.011  | 3.5976  |  
