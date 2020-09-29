@@ -1,12 +1,13 @@
 In this thread we use`volesti` to sample feasible flux solutions in a metabolic network and we compare its efficiency with Matlab toolbox [cobra](https://github.com/opencobra/cobratoolbox). Given the stoichiometric matrix of a metabolic network the set of feasible flux distributions (steady states) is defined by a convex polytope. Sampling uniformly distributed steady states is a [powerful tool](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6718391/) to study metabolism under changing conditions. In particular, one could estimate the probability density mass of the marginal distribution of a specific reductase flux.  
 
-We present this topic to state that `volesti` could be a good alternative to cobra for studying metabolic networks. More interestingly, using `volesti` could lead in more efficient scaling with respect to the dimension of polytopes and thus possible to study currently intractable models. To this end, the two following steps should be implemented:
+We present this topic to state that `volesti` could be a good alternative to cobra for studying metabolic networks. More interestingly, using `volesti` could lead in more efficient scaling with respect to the dimension of polytopes and thus possible to study currently intractable models. To this end, the three following steps should be implemented:
 - Implement the rounding algorithms in [here](https://www.semanticscholar.org/paper/A-practical-volume-algorithm-Cousins-Vempala/4944da92525ef34ba6cdd69a0e1c79f7f2555e29) and [here](https://academic.oup.com/bioinformatics/article/33/11/1741/2964731).  
+- Implement preprocess methods to compute a high dimensional polytope from the data set.  
 - Implement an interface to illustrate sampling outcomes.
  
-We uniformly sample steady states from the metabolic network of Escherichia coli given [here](http://bigg.ucsd.edu/models) to illustrate the marginal distribution of ATP synthase reductase flux.  
+We uniformly sample steady states from the metabolic network of Escherichia coli given [here](http://bigg.ucsd.edu/models) to illustrate the marginal distribution of ATP synthase reductase flux. In this example `e-coli` results to a 24-dimensional polytope that we have to sample uniformly distributed points from it.  
 
-The following Matlab script samples uniformly distributed points from the convex polytope induced by the metabolic network of Escherichia coli and creates the histogram of the values of coordinates that correspond to ATP synthase reductase flux (12th coordinate). It uses the CHRR algorithm. In this example `e-coli` results to a 24-dimensional polytope that we have to sample uniformly distributed points from it.  
+The following Matlab script samples uniformly distributed points from the convex polytope induced by the metabolic network of Escherichia coli and creates the histogram of the values of coordinates that correspond to ATP synthase reductase flux (12th coordinate). It uses the CHRR algorithm.  
 ```
 load('e_coli_core.mat')
 model = e_coli_core;
