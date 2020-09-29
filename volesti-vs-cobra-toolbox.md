@@ -15,7 +15,7 @@ ATP = 'ATPS4r';
 ibm = find(ismember(model.rxns, ATP)); % column index of the ATP demand reaction
 model.c = zeros(length(model.c),1);
 model.csense=model.csense';
-[~, roundedPolytope, ~, ~] = chrrSampler(model, 1, 1,0);
+[~, roundedPolytope, ~, ~] = chrrSampler(model, 1, 1,1);
 nbins = 20;
 sampling_times = [];
 counter = 1;
@@ -102,18 +102,19 @@ For CDHR we get the following histograms, which behave almost the same with thos
 For Billiard walk we get the following histograms.  
 ![biw_figs](https://user-images.githubusercontent.com/29889291/77107589-99842880-6a29-11ea-95f8-5416c1b677b6.png)
 
-Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CHRR). However, The cost per step of Billiard walk results to bigger run-time than CDHR. The run-times in seconds are given in the following Table. 
+Notice that the histogram implies the correct distribution even the walk length equals to one. The latter implies that Billiard walk mixes faster than CDHR (and CHRR).
 
+|              |      volesti               | COBRA    |  
 | Walk length  | Billiard time | CDHR time | CHRR time |  
 | --- | --- | --- | --- |  
-| 1/1/1  |  1.160 | 0.007  | 3.5299  |  
-| 2/5/5  | 2.256 | 0.011  | 3.5976  |  
-| 3/10/10  | 3.505  | 0.015  | 3.7210  |  
-| 4/15/15  |  5.087 |  0.019 |  3.8905 |  
-| 5/20/20  |  6.352 | 0.023  |  4.0119 |  
-| 6/25/25  | 6.723  | 0.028  | 4.0606  |  
-| 7/30/30  | 8.689  | 0.032  | 4.2878  |  
-| 8/35/35  |  9.410 |  0.036 |  4.5809 |  
-| 9/40/40  | 10.180  |  0.040 |  5.0799 |  
+| 1/1/1  |  0.099 | 0.007  | 3.5299  |  
+| 2/5/5  | 0.179 | 0.011  | 3.5976  |  
+| 3/10/10  | 0.268  | 0.015  | 3.7210  |  
+| 4/15/15  |  0.347 |  0.019 |  3.8905 |  
+| 5/20/20  |  0.443 | 0.023  |  4.0119 |  
+| 6/25/25  | 0.522  | 0.028  | 4.0606  |  
+| 7/30/30  | 0.607  | 0.032  | 4.2878  |  
+| 8/35/35  |  0.685 |  0.036 |  4.5809 |  
+| 9/40/40  | 0.775  |  0.040 |  5.0799 |  
   
-The implementation of CDHR in `volesti` is 100 times faster than CDRR and asymptotically faster than Billiard walk. However, it is our belief that a better implementation of Billiard walk would provide more quality results in less run-time than CDHR. 
+The implementation of CDHR in `volesti` is 100 times faster than CDRR. However, we expect that the fast mixing of billiard walk will make it much more efficient than CDHR and CHRR for high dimensional metabolic networks.
