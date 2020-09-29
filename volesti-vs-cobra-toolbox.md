@@ -107,7 +107,6 @@ Notice that the histogram implies the correct distribution even the walk length 
 | --- | volesti | volesti | COBRA |  
 | --- | --- | --- | --- |  
 | Walk length  | Billiard walk time | CDHR time | CHRR time |  
-| --- | --- | --- | --- |  
 | 1/1/1  |  0.099 | 0.007  | 3.5299  |  
 | 2/5/5  | 0.179 | 0.011  | 3.5976  |  
 | 3/10/10  | 0.268  | 0.015  | 3.7210  |  
