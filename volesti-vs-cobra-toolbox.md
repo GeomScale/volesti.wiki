@@ -89,7 +89,7 @@ for (walk_length in c(1, seq(from=5,to=40,by=5))) {
 sampling_time_biw  = c()
 for (walk_length in 1:9) {
      
-  tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "BiW", 
+  tim = system.time({ points =  sample_points(P, n=N, random_walk = list("walk" = "aBiW", 
           "walk_length"=walk_length))
   points = G%*%points + matrix(rep(shift,N),ncol=N) })
   sampling_time_biw  = c(sampling_time_biw, as.numeric(tim)[3])
