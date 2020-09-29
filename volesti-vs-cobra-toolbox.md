@@ -7,7 +7,7 @@ We present this topic to state that `volesti` could be a good alternative to cob
  
 We uniformly sample steady states from the metabolic network of Escherichia coli given [here](http://bigg.ucsd.edu/models) to illustrate the marginal distribution of ATP synthase reductase flux.  
 
-The following Matlab script samples uniformly distributed points from the convex polytope induced by the metabolic network of Escherichia coli and creates the histogram of the values of coordinates that correspond to ATP synthase reductase flux (12th coordinate). It uses the CHRR algorithm. In this `e-coli` results to a 24-dimensional polytope that we have to sample uniformly distributed points from it.  
+The following Matlab script samples uniformly distributed points from the convex polytope induced by the metabolic network of Escherichia coli and creates the histogram of the values of coordinates that correspond to ATP synthase reductase flux (12th coordinate). It uses the CHRR algorithm. In this example `e-coli` results to a 24-dimensional polytope that we have to sample uniformly distributed points from it.  
 ```
 load('e_coli_core.mat')
 model = e_coli_core;
