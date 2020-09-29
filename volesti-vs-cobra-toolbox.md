@@ -117,4 +117,4 @@ Notice that the histogram implies the correct distribution even the walk length 
 | 8/35/35  |  0.685 |  0.036 |  4.5809 |  
 | 9/40/40  | 0.775  |  0.040 |  5.0799 |  
   
-The implementation of CDHR in `volesti` is 100 times faster than CDRR. However, we expect that the fast mixing of billiard walk will make it much more efficient than CDHR and CHRR for high dimensional metabolic networks.
+The implementation of CDHR in `volesti` is 100 times faster than CDRR. However, we expect that the fast mixing of billiard walk to make it much more efficient than both CDHR and CHRR for high dimensional metabolic networks.
